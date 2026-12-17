@@ -1,0 +1,155 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join SECURINETS FSG</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <!-- LEFT VISUAL PANEL -->
+
+    <section class="auth-visual">
+
+        <a href="/" class="auth-brand">
+            <img src="{% static 'core/images/logo.png' %}"
+                 alt="SECURINETS FSG">
+            <div>SECURINETS <span>FSG</span></div>
+        </a>
+
+        <div class="auth-visual-content">
+
+            <span>01 / JOIN THE COMMUNITY</span>
+
+            <h1>
+                YOUR JOURNEY<br>
+                STARTS <span>HERE.</span>
+            </h1>
+
+            <p>
+                Join a community driven by cybersecurity,
+                knowledge, collaboration, and innovation.
+                Learn, build, and grow with us.
+            </p>
+
+        </div>
+
+        <div class="auth-visual-footer">
+            THINK BEYOND. SECURE THE FUTURE.
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <section class="auth-form-side">
+
+        <div class="auth-form-container">
+
+            <div class="auth-form-heading">
+
+                <span>CREATE YOUR ACCOUNT</span>
+
+                <h2>Join the community.</h2>
+
+                <p>
+                    Create your member account to get started.
+                </p>
+
+            </div>
+
+
+            {% if messages %}
+                <div class="auth-messages">
+                    {% for message in messages %}
+                        <div class="auth-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <form method="POST" class="auth-form">
+                <form method="POST" action="{% url 'register' %}" class="auth-form"></form>
+
+                {% csrf_token %}
+
+                <div class="auth-field">
+                    <label for="username">USERNAME</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="email">EMAIL ADDRESS</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="your@email.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">PASSWORD</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="confirm_password">CONFIRM PASSWORD</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    CREATE ACCOUNT →
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+<button type="submit" class="auth-submit">CREATE ACCOUNT →</button>
+</body>
+</html>
